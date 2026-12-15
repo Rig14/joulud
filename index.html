@@ -252,7 +252,7 @@
     font-size: 32px; margin: 0 0 10px; text-align: center; line-height: 1.1;
   }
   .modal-card p { margin: 0 0 10px; line-height: 1.5; font-size: 16px; }
-  .modal-card .riddle { font-style: italic; white-space: pre-line; }
+  .modal-card .riddle { white-space: pre-line; text-align: center; font-size: 28px; font-weight: 800; margin: 18px 0; }
   .modal-card .sign { text-align: right; font-weight: 800; margin-top: 12px; }
   .modal-card .btn {
     display: block; width: 100%; margin-top: 14px;
@@ -341,7 +341,6 @@
     <div class="footer">
       <button id="reread" style="display:none">💌 Loe sõnumit uuesti</button>
       <button id="reset">🔄 Alusta otsast</button>
-      <div style="margin-top:6px">Tehtud armastusega · Pook ❤️</div>
     </div>
   </div>
 </div>
@@ -745,19 +744,7 @@ lumi.addEventListener('pointerdown', e => {
 });
 
 // ---------- Final message ----------
-const MESSAGE = `Pookie, palju õnne – sa said kõik kingitused kokku! 🎉
-
-Aga päris üllatus ei ole siin ekraanil. Lahenda mõistatus:
-
-Ma elan teie magamistoas, kuigi keegi mind sinna ei kutsunud.
-Mul on alati üks lemmikkoht – täpselt seal, kus sinu varbad mind pimedas üles leiavad.
-Sa oled minu otsa komistanud rohkem kordi, kui Lumi on maiust palunud,
-ja iga kord on Rihard lubanud: „Homme panen ära.“
-Ma käin tihti trennis, aga ise ma kunagi tugevamaks ei saa.
-Ja ausalt öeldes… ma lõhnan natuke. 🙈
-
-Seekord ära lükka mind jalaga eemale.
-Piilu spordikotti! 😉`;
+const MESSAGE = `Piilu spordikotti! 😉`;
 
 let typing = null;
 function openMessage(animate) {
