@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b1a33">
+<title>Pookie jõulutöökoda 🎄</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1: #0b1a33;
+    --bg2: #163a5f;
+    --red: #d62839;
+    --red-dark: #9e1b2a;
+    --green: #2a9d5c;
+    --green-dark: #1d6e41;
+    --gold: #f4c95d;
+    --snow: #f7fbff;
+    --card: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.15);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', system-ui, sans-serif;
+    color: var(--snow);
+    background: radial-gradient(ellipse at top, var(--bg2), var(--bg1) 70%) fixed;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+
+  .app {
+    position: relative; z-index: 1;
+    max-width: 1100px; margin: 0 auto;
+    padding: 12px 12px calc(24px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  @media (min-width: 860px) {
+    .app { grid-template-columns: 1fr 1fr; align-items: start; padding-top: 20px; }
+    .left { position: sticky; top: 20px; }
+  }
+
+  h1 {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: clamp(30px, 8vw, 46px);
+    text-align: center; margin: 4px 0 0;
+    color: var(--gold);
+    text-shadow: 0 2px 0 var(--red-dark), 0 0 18px rgba(244, 201, 93, 0.35);
+    line-height: 1.1;
+  }
+  .subtitle { text-align: center; opacity: 0.8; font-size: 14px; margin-top: 2px; }
+
+  .stats {
+    position: sticky; top: 0; z-index: 5;
+    margin: 10px -12px 0;
+    padding: 10px 12px;
+    background: rgba(11, 26, 51, 0.85);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    text-align: center;
+    border-bottom: 1px solid var(--card-border);
+  }
+  @media (min-width: 860px) {
+    .stats { position: static; margin: 10px 0 0; border-radius: 16px; border: 1px solid var(--card-border); }
+  }
+  .count { font-size: clamp(28px, 8vw, 40px); font-weight: 800; line-height: 1.1; }
+  .count small { font-size: 0.5em; font-weight: 700; opacity: 0.85; }
+  .pps { font-size: 14px; opacity: 0.85; }
+
+  .progress-wrap { margin-top: 8px; }
+  .progress-label { font-size: 12px; opacity: 0.85; display: flex; justify-content: space-between; }
+  .progress {
+    height: 10px; border-radius: 999px; background: rgba(255,255,255,0.12);
+    overflow: hidden; margin-top: 3px;
+  }
+  .progress > div {
+    height: 100%; width: 0%;
+    background: repeating-linear-gradient(45deg, var(--red) 0 10px, var(--snow) 10px 20px);
+    background-size: 28px 28px;
+    animation: candy 1s linear infinite;
+    transition: width 0.3s;
+  }
+  @keyframes candy { to { background-position: 28px 0; } }
+
+  .clicker-area {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 12px 0 4px;
+  }
+  #present {
+    width: min(46vw, 240px); height: min(46vw, 240px);
+    background: none; border: none; padding: 0; cursor: pointer;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.45));
+    transition: transform 0.08s;
+    animation: wobble 3s ease-in-out infinite;
+    touch-action: manipulation;
+  }
+  #present svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+  #present.pop { transform: scale(0.9); }
+  @keyframes wobble {
+    0%, 100% { rotate: -3deg; }
+    50% { rotate: 3deg; }
+  }
+  .click-hint { font-size: 13px; opacity: 0.75; margin-top: 8px; }
+
+  .floater {
+    position: fixed; pointer-events: none; z-index: 50;
+    font-weight: 800; font-size: 22px; color: var(--gold);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    animation: floatUp 0.9s ease-out forwards;
+  }
+  @keyframes floatUp {
+    from { opacity: 1; transform: translate(-50%, -50%); }
+    to { opacity: 0; transform: translate(-50%, -120px); }
+  }
+  .particle {
+    position: fixed; pointer-events: none; z-index: 49; font-size: 18px;
+    animation: burst 0.8s ease-out forwards;
+  }
+  @keyframes burst {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    to { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.4); }
+  }
+
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 12px;
+  }
+  .panel h2 {
+    margin: 2px 4px 10px; font-size: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .upgrades { display: flex; flex-wrap: wrap; gap: 8px; }
+  .upgrades:empty::after { content: 'Uuendused ilmuvad siia, kui oled piisavalt kogunud…'; font-size: 13px; opacity: 0.6; padding: 4px; }
+  .upgrade {
+    flex: 1 1 calc(50% - 8px); min-width: 140px;
+    display: flex; gap: 8px; align-items: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--card-border);
+    border-radius: 12px; padding: 8px;
+    color: inherit; font: inherit; text-align: left; cursor: pointer;
+    transition: transform 0.08s, background 0.2s, opacity 0.2s;
+  }
+  .upgrade .ic { font-size: 26px; flex: none; }
+  .upgrade .nm { font-weight: 800; font-size: 14px; line-height: 1.15; }
+  .upgrade .ds { font-size: 12px; opacity: 0.8; line-height: 1.2; }
+  .upgrade .pr { font-size: 13px; font-weight: 800; color: var(--gold); margin-top: 2px; }
+
+  .item {
+    width: 100%;
+    display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--card-border);
+    border-radius: 14px; padding: 10px; margin-bottom: 8px;
+    color: inherit; font: inherit; text-align: left; cursor: pointer;
+    transition: transform 0.08s, background 0.2s, opacity 0.2s;
+  }
+  .item .ic { font-size: 36px; text-align: center; line-height: 1; }
+  .item .ic svg { width: 46px; height: 40px; display: block; }
+  .item .nm { font-weight: 800; font-size: 16px; }
+  .item .ds { font-size: 12px; opacity: 0.8; line-height: 1.25; }
+  .item .meta { font-size: 12px; opacity: 0.85; margin-top: 2px; }
+  .item .pr { font-weight: 800; color: var(--gold); white-space: nowrap; }
+  .item .own { font-size: 26px; font-weight: 800; opacity: 0.35; text-align: right; }
+
+  .affordable { background: rgba(42, 157, 92, 0.22); border-color: rgba(42, 157, 92, 0.7); }
+  .affordable:active { transform: scale(0.97); }
+  .locked { opacity: 0.45; }
+  .hidden-item .nm, .hidden-item .ds { filter: blur(0); }
+  .hidden-item .ic { filter: brightness(0); }
+
+  .final {
+    width: 100%; margin-top: 4px;
+    border-radius: 16px; padding: 14px;
+    border: 2px dashed var(--gold);
+    background: linear-gradient(135deg, rgba(214,40,57,0.35), rgba(42,157,92,0.35));
+    color: inherit; font: inherit; cursor: pointer; text-align: center;
+  }
+  .final .ic { font-size: 44px; }
+  .final .nm { font-family: 'Mountains of Christmas', cursive; font-size: 28px; color: var(--gold); }
+  .final .ds { font-size: 13px; opacity: 0.9; }
+  .final .pr { font-weight: 800; font-size: 18px; margin-top: 6px; }
+  .final.affordable { animation: glow 1.2s ease-in-out infinite; border-style: solid; }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 8px rgba(244,201,93,0.5); }
+    50% { box-shadow: 0 0 28px rgba(244,201,93,0.95); }
+  }
+
+  .footer { text-align: center; font-size: 12px; opacity: 0.7; margin-top: 10px; }
+  .footer button {
+    background: none; border: 1px solid var(--card-border); color: inherit;
+    border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; margin: 4px;
+  }
+
+  /* Lumi bonus */
+  #lumi {
+    position: fixed; bottom: 16%; left: -140px; z-index: 40;
+    width: 120px; height: 100px; cursor: pointer; display: none;
+    background: none; border: none; padding: 0;
+    filter: drop-shadow(0 0 14px rgba(255,255,255,0.8));
+  }
+  #lumi svg { width: 100%; height: 100%; animation: hop 0.35s ease-in-out infinite alternate; pointer-events: none; }
+  #lumi.left svg { transform: scaleX(-1); }
+  @keyframes hop { from { translate: 0 0; } to { translate: 0 -10px; } }
+
+  /* Toasts */
+  #toasts {
+    position: fixed; left: 50%; top: 12px; transform: translateX(-50%);
+    z-index: 60; display: flex; flex-direction: column; gap: 6px; align-items: center;
+    width: min(92vw, 420px); pointer-events: none;
+  }
+  .toast {
+    background: rgba(11,26,51,0.95); border: 1px solid var(--gold);
+    border-radius: 12px; padding: 10px 14px; font-size: 14px; text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    animation: toastIn 0.3s ease-out, toastOut 0.4s ease-in 3.6s forwards;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } }
+  @keyframes toastOut { to { opacity: 0; transform: translateY(-10px); } }
+
+  /* Modal */
+  .modal {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(5, 10, 25, 0.8);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    width: min(100%, 520px); max-height: 90dvh; overflow-y: auto;
+    background: linear-gradient(180deg, #fffaf0, #f6ecd8);
+    color: #3a2a1a; border-radius: 18px; padding: 22px 20px;
+    border: 6px solid var(--red);
+    box-shadow: 0 0 0 4px var(--gold), 0 20px 50px rgba(0,0,0,0.6);
+    animation: cardIn 0.4s ease-out;
+  }
+  @keyframes cardIn { from { transform: scale(0.85); opacity: 0; } }
+  .modal-card h3 {
+    font-family: 'Mountains of Christmas', cursive; color: var(--red);
+    font-size: 32px; margin: 0 0 10px; text-align: center; line-height: 1.1;
+  }
+  .modal-card p { margin: 0 0 10px; line-height: 1.5; font-size: 16px; }
+  .modal-card .riddle { font-style: italic; white-space: pre-line; }
+  .modal-card .sign { text-align: right; font-weight: 800; margin-top: 12px; }
+  .modal-card .btn {
+    display: block; width: 100%; margin-top: 14px;
+    background: var(--green); color: white; border: none; border-radius: 12px;
+    padding: 12px; font: inherit; font-weight: 800; font-size: 17px; cursor: pointer;
+  }
+  .modal-card .btn.secondary { background: #8a7a66; }
+  .cursor::after { content: '▍'; animation: blink 0.8s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .confetti {
+    position: fixed; top: -20px; z-index: 101; pointer-events: none; font-size: 22px;
+    animation: fall linear forwards;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div class="app">
+  <div class="left">
+    <h1>Pookie jõulutöökoda</h1>
+    <div class="subtitle">Kogu kingitusi ja ava salajane sõnum 💌</div>
+
+    <div class="stats">
+      <div class="count"><span id="count">0</span> <small>🎁</small></div>
+      <div class="pps"><span id="pps">0</span> kingitust sekundis · klõps = <span id="cv">1</span></div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Salajase sõnumini</span><span id="progPct">0%</span></div>
+        <div class="progress"><div id="progBar"></div></div>
+      </div>
+    </div>
+
+    <div class="clicker-area">
+      <button id="present" aria-label="Klõpsa kingitust">
+        <svg viewBox="0 0 200 200">
+          <defs>
+            <linearGradient id="boxg" x1="0" x2="1">
+              <stop offset="0" stop-color="#e63946"/><stop offset="1" stop-color="#b51f2e"/>
+            </linearGradient>
+            <linearGradient id="lidg" x1="0" x2="1">
+              <stop offset="0" stop-color="#f05463"/><stop offset="1" stop-color="#c62837"/>
+            </linearGradient>
+          </defs>
+          <!-- bow -->
+          <path d="M100 58 C70 20, 30 30, 50 58 Z" fill="#f4c95d" stroke="#c99a2e" stroke-width="3"/>
+          <path d="M100 58 C130 20, 170 30, 150 58 Z" fill="#f4c95d" stroke="#c99a2e" stroke-width="3"/>
+          <!-- box -->
+          <rect x="35" y="88" width="130" height="95" rx="8" fill="url(#boxg)"/>
+          <rect x="25" y="58" width="150" height="36" rx="8" fill="url(#lidg)"/>
+          <!-- ribbon -->
+          <rect x="88" y="58" width="24" height="125" fill="#f4c95d"/>
+          <rect x="88" y="58" width="24" height="125" fill="none" stroke="#c99a2e" stroke-width="2"/>
+          <circle cx="100" cy="58" r="11" fill="#f4c95d" stroke="#c99a2e" stroke-width="3"/>
+          <!-- dots -->
+          <circle cx="55" cy="120" r="5" fill="#fff" opacity=".85"/>
+          <circle cx="70" cy="155" r="4" fill="#fff" opacity=".85"/>
+          <circle cx="140" cy="115" r="4" fill="#fff" opacity=".85"/>
+          <circle cx="135" cy="160" r="5" fill="#fff" opacity=".85"/>
+          <circle cx="50" cy="75" r="4" fill="#fff" opacity=".85"/>
+          <circle cx="150" cy="75" r="4" fill="#fff" opacity=".85"/>
+        </svg>
+      </button>
+      <div class="click-hint">Klõpsa kingitust! 👆</div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="panel" style="margin-bottom:14px">
+      <h2>✨ Uuendused</h2>
+      <div class="upgrades" id="upgrades"></div>
+    </div>
+
+    <div class="panel">
+      <h2>🎄 Abilised</h2>
+      <div id="items"></div>
+      <button class="final" id="final">
+        <div class="ic">💌</div>
+        <div class="nm">Salajane sõnum</div>
+        <div class="ds">Rihard jättis sulle midagi… Aga see pole odav.</div>
+        <div class="pr" id="finalPrice"></div>
+      </button>
+    </div>
+
+    <div class="footer">
+      <button id="reread" style="display:none">💌 Loe sõnumit uuesti</button>
+      <button id="reset">🔄 Alusta otsast</button>
+      <div style="margin-top:6px">Tehtud armastusega · Pook ❤️</div>
+    </div>
+  </div>
+</div>
+
+<button id="lumi" aria-label="Lumi"></button>
+<div id="toasts"></div>
+
+<div class="modal" id="introModal">
+  <div class="modal-card">
+    <h3>Häid jõule, Pookie! 🎄</h3>
+    <p>Jõuluvana töökojas on paras segadus ja keegi peab kingitusid kokku koguma. Õnneks oled sina kõige tublim!</p>
+    <p>🎁 Klõpsa suurt kingitust<br>🧝 Palka abilisi, kes koguvad sinu eest<br>🐩 Hoia silm peal – <b>Lumi</b> võib vahel mööda joosta. Püüa ta kinni!</p>
+    <p>Kui oled piisavalt kogunud, saad avada <b>salajase sõnumi</b>. 💌</p>
+    <p class="sign">– Sinu Pook</p>
+    <button class="btn" id="startBtn">Alustame! 🎅</button>
+  </div>
+</div>
+
+<div class="modal" id="msgModal">
+  <div class="modal-card">
+    <h3>💌 Salajane sõnum</h3>
+    <p id="msgText" class="riddle"></p>
+    <button class="btn" id="closeMsg" style="display:none">Sulge ❤️</button>
+  </div>
+</div>
+
+<div class="modal" id="resetModal">
+  <div class="modal-card">
+    <h3>Alusta otsast?</h3>
+    <p>Kõik kingitused, abilised ja uuendused kaovad. Kas oled kindel?</p>
+    <button class="btn" id="resetYes" style="background:var(--red)">Jah, alusta otsast</button>
+    <button class="btn secondary" id="resetNo">Ei, jätkan</button>
+  </div>
+</div>
+
+<script>
+/*CONFIG-START*/
+const CONFIG = {
+  costGrowth: 1.15,
+  finalCost: 1200000,
+  items: [
+    { id: 'elf',    icon: '🧝', name: 'Päkapikk',         base: 15,      pps: 0.45,  desc: 'Pakib kingitusi. Natuke laisk, aga väga armas.' },
+    { id: 'lumi',   icon: 'POODLE', name: 'Lumi',         base: 100,     pps: 2.7,   desc: 'Kõige kohevam abiline. Toob kingitusi hambus (natuke ligased).' },
+    { id: 'drp',    icon: '🥤', name: 'Dr Pepper',        base: 650,     pps: 12.5,  desc: 'Pookie lemmikkütus. Suhkur + mull = kiirem pakkimine.' },
+    { id: 'tasty',  icon: '🍔', name: 'Tasty Jr',         base: 3500,    pps: 54,    desc: 'Kõht täis, tuju hea – kingitused pakivad end ise.' },
+    { id: 'deer',   icon: '🦌', name: 'Põhjapõder',       base: 18000,   pps: 215,   desc: 'Veab kingikoormaid. Rudolf saatis tervitusi.' },
+    { id: 'ginger', icon: '🏠', name: 'Piparkoogimaja',   base: 90000,   pps: 860,   desc: 'Lõhnab nii hästi, et kingitused tulevad ise külla.' },
+    { id: 'sleigh', icon: '🛷', name: 'Jõuluvana kelk',   base: 250000,  pps: 2000,  desc: 'Turbomootoriga. Kiiruspiirangud ei kehti.' },
+    { id: 'santa',  icon: '🎅', name: 'Jõuluvana ise',    base: 700000,  pps: 6000, desc: 'Isiklikult. Ta teab, et sa oled olnud väga tubli.' },
+  ],
+  // type: click (click multiplier), clickPps (adds % of pps to each click), item (multiplies one item), all (multiplies everything)
+  upgrades: [
+    { id: 'gloves',  icon: '🧤', name: 'Soojad kindad',       cost: 60,      type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sõrmed ei külmu.' },
+    { id: 'elfcoco', icon: '☕', name: 'Päkapikkude kakao',   cost: 400,     type: 'item', item: 'elf', need: 5,  mult: 2, desc: 'Päkapikud ×2. Vahukommidega!' },
+    { id: 'pookie',  icon: '💖', name: 'Pookie jõud',         cost: 1000,    type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sest sa oled parim.' },
+    { id: 'treat',   icon: '🦴', name: 'Lumi maiuspalad',     cost: 2500,    type: 'item', item: 'lumi', need: 5, mult: 2, desc: 'Lumi ×2. Hea kutsu saab preemia!' },
+    { id: 'pook',    icon: '💪', name: 'Pook aitab klõpsata', cost: 8000,    type: 'clickPps', frac: 0.03, desc: 'Iga klõps annab lisaks 3% sinu sekunditoodangust.' },
+    { id: 'cold',    icon: '🧊', name: 'Jääkülm Dr Pepper',    cost: 15000,   type: 'item', item: 'drp', need: 5, mult: 2, desc: 'Dr Pepper ×2. Ainult jääkülmalt!' },
+    { id: 'elfcoco2',icon: '🍪', name: 'Päkapikkude piparkoogid', cost: 25000, type: 'item', item: 'elf', need: 15, mult: 3, desc: 'Päkapikud ×3. Nad töötavad küpsiste eest.' },
+    { id: 'double',  icon: '🍟', name: 'Friikad kõrvale',     cost: 80000,   type: 'item', item: 'tasty', need: 5, mult: 2, desc: 'Tasty Jr ×2. Ja suur jook ka.' },
+    { id: 'music',   icon: '🎶', name: 'Jõulumuusika',        cost: 150000,  type: 'all', mult: 1.5, desc: 'Kõik abilised ×1.5. Last Christmas mängib kordamööda.' },
+    { id: 'treat2',  icon: '🧣', name: 'Lumi jõulusall',      cost: 200000,  type: 'item', item: 'lumi', need: 15, mult: 3, desc: 'Lumi ×3. Nii armas, et kõik tahavad aidata.' },
+    { id: 'nose',    icon: '🔴', name: 'Rudolfi nina',        cost: 400000,  type: 'item', item: 'deer', need: 5, mult: 2, desc: 'Põhjapõdrad ×2. Näevad ka udus.' },
+    { id: 'magic',   icon: '✨', name: 'Jõulumaagia',         cost: 600000,  type: 'clickPps', frac: 0.05, desc: 'Iga klõps annab lisaks 5% sinu sekunditoodangust.' },
+    { id: 'icing',   icon: '🧁', name: 'Suhkruglasuur',       cost: 1000000, type: 'item', item: 'ginger', need: 5, mult: 2, desc: 'Piparkoogimajad ×2. Magus!' },
+  ],
+  lumiEvent: { minDelay: 45, maxDelay: 90, ppsSeconds: 20, minClicks: 60 },
+};
+/*CONFIG-END*/
+
+const POODLE_SVG = `
+<svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#ffffff" stroke="#d9dde3" stroke-width="1.5">
+    <circle cx="24" cy="46" r="8"/>
+    <rect x="38" y="66" width="8" height="22" rx="4"/>
+    <rect x="50" y="68" width="8" height="20" rx="4"/>
+    <rect x="68" y="68" width="8" height="20" rx="4"/>
+    <rect x="80" y="66" width="8" height="22" rx="4"/>
+    <circle cx="42" cy="88" r="6"/><circle cx="54" cy="88" r="6"/>
+    <circle cx="72" cy="88" r="6"/><circle cx="84" cy="88" r="6"/>
+    <circle cx="40" cy="58" r="13"/><circle cx="52" cy="52" r="14"/>
+    <circle cx="66" cy="52" r="14"/><circle cx="80" cy="57" r="14"/>
+    <circle cx="48" cy="66" r="11"/><circle cx="64" cy="67" r="11"/><circle cx="78" cy="66" r="11"/>
+    <circle cx="90" cy="38" r="16"/>
+    <circle cx="86" cy="22" r="10"/><circle cx="96" cy="21" r="9"/>
+    <circle cx="80" cy="44" r="10"/>
+    <ellipse cx="103" cy="44" rx="10" ry="8"/>
+  </g>
+  <circle cx="92" cy="35" r="2.6" fill="#2b1d14"/>
+  <circle cx="99" cy="35" r="2.6" fill="#2b1d14"/>
+  <circle cx="110" cy="42" r="3.4" fill="#2b1d14"/>
+  <path d="M103 49 q4 3 8 -1" stroke="#c48a7c" stroke-width="1.6" fill="none"/>
+  <path d="M74 30 l10 -6 l2 8 z" fill="#d62839"/>
+</svg>`;
+
+// ---------- State ----------
+const SAVE_KEY = 'pookie-joulud-v1';
+const fresh = () => ({
+  presents: 0, total: 0, clicks: 0,
+  owned: Object.fromEntries(CONFIG.items.map(i => [i.id, 0])),
+  upgrades: [], seenIntro: false, finished: false, milestones: [],
+});
+let S = load();
+
+function load() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return fresh();
+    const d = JSON.parse(raw);
+    const f = fresh();
+    return { ...f, ...d, owned: { ...f.owned, ...(d.owned || {}) } };
+  } catch (e) { return fresh(); }
+}
+function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
+
+// ---------- Math ----------
+const has = id => S.upgrades.includes(id);
+function itemMult(id) {
+  let m = 1;
+  for (const u of CONFIG.upgrades) if (u.type === 'item' && u.item === id && has(u.id)) m *= u.mult;
+  return m;
+}
+function globalMult() {
+  let m = 1;
+  for (const u of CONFIG.upgrades) if (u.type === 'all' && has(u.id)) m *= u.mult;
+  return m;
+}
+function itemPps(it) { return it.pps * itemMult(it.id) * globalMult(); }
+function totalPps() {
+  return CONFIG.items.reduce((s, it) => s + S.owned[it.id] * itemPps(it), 0);
+}
+function clickValue() {
+  let v = 1, frac = 0;
+  for (const u of CONFIG.upgrades) {
+    if (!has(u.id)) continue;
+    if (u.type === 'click') v *= u.mult;
+    if (u.type === 'clickPps') frac += u.frac;
+  }
+  return v + totalPps() * frac;
+}
+function itemCost(it) { return Math.ceil(it.base * Math.pow(CONFIG.costGrowth, S.owned[it.id])); }
+
+// ---------- Formatting ----------
+function fmt(n) {
+  n = Math.floor(n);
+  if (n >= 1e9) return (n / 1e9).toFixed(2).replace('.', ',') + ' mld';
+  if (n >= 1e6) return (n / 1e6).toFixed(2).replace('.', ',') + ' mln';
+  return n.toLocaleString('et-EE').replace(/,/g, ' ');
+}
+function fmtRate(n) {
+  if (n < 10) return n.toFixed(1).replace('.', ',');
+  return fmt(n);
+}
+
+// ---------- UI build ----------
+const $ = id => document.getElementById(id);
+const itemEls = {};
+
+function buildItems() {
+  const wrap = $('items');
+  wrap.innerHTML = '';
+  for (const it of CONFIG.items) {
+    const b = document.createElement('button');
+    b.className = 'item';
+    const icon = it.icon === 'POODLE' ? POODLE_SVG : it.icon;
+    b.innerHTML = `
+      <div class="ic">${icon}</div>
+      <div>
+        <div class="nm"></div>
+        <div class="ds"></div>
+        <div class="meta"><span class="pr"></span> · <span class="each"></span></div>
+      </div>
+      <div class="own"></div>`;
+    b.addEventListener('click', () => buyItem(it));
+    wrap.appendChild(b);
+    itemEls[it.id] = {
+      root: b, nm: b.querySelector('.nm'), ds: b.querySelector('.ds'),
+      pr: b.querySelector('.pr'), each: b.querySelector('.each'), own: b.querySelector('.own'),
+    };
+  }
+}
+
+let shownUpgradeKey = '';
+function visibleUpgrades() {
+  return CONFIG.upgrades.filter(u => {
+    if (has(u.id)) return false;
+    if (u.type === 'item' && S.owned[u.item] < u.need) return false;
+    return S.total >= u.cost * 0.4;
+  });
+}
+function renderUpgrades() {
+  const list = visibleUpgrades();
+  const key = list.map(u => u.id).join(',');
+  if (key !== shownUpgradeKey) {
+    shownUpgradeKey = key;
+    const wrap = $('upgrades');
+    wrap.innerHTML = '';
+    for (const u of list) {
+      const b = document.createElement('button');
+      b.className = 'upgrade';
+      b.dataset.id = u.id;
+      b.innerHTML = `<div class="ic">${u.icon}</div><div><div class="nm">${u.name}</div><div class="ds">${u.desc}</div><div class="pr">🎁 ${fmt(u.cost)}</div></div>`;
+      b.addEventListener('click', () => buyUpgrade(u));
+      wrap.appendChild(b);
+    }
+  }
+  for (const b of $('upgrades').children) {
+    const u = CONFIG.upgrades.find(x => x.id === b.dataset.id);
+    b.classList.toggle('affordable', S.presents >= u.cost);
+    b.classList.toggle('locked', S.presents < u.cost);
+  }
+}
+
+function render() {
+  $('count').textContent = fmt(S.presents);
+  const pps = totalPps();
+  $('pps').textContent = fmtRate(pps);
+  $('cv').textContent = fmtRate(clickValue());
+
+  const pct = S.finished ? 100 : Math.min(100, (S.presents / CONFIG.finalCost) * 100);
+  $('progBar').style.width = pct + '%';
+  $('progPct').textContent = S.finished ? 'Avatud! 💌' : Math.floor(pct) + '%';
+
+  CONFIG.items.forEach((it, idx) => {
+    const e = itemEls[it.id];
+    const cost = itemCost(it);
+    // reveal items one step beyond what has been reached
+    const prev = CONFIG.items[idx - 1];
+    const revealed = idx === 0 || S.owned[it.id] > 0 || (prev && S.owned[prev.id] > 0) || S.total >= it.base * 0.5;
+    e.root.classList.toggle('hidden-item', !revealed);
+    e.nm.textContent = revealed ? it.name : '???';
+    e.ds.textContent = revealed ? it.desc : 'Kogu rohkem kingitusi, et see avada…';
+    e.pr.textContent = '🎁 ' + fmt(cost);
+    e.each.textContent = '+' + fmtRate(itemPps(it)) + '/s';
+    e.own.textContent = S.owned[it.id] || '';
+    const can = S.presents >= cost;
+    e.root.classList.toggle('affordable', can);
+    e.root.classList.toggle('locked', !can);
+  });
+
+  const f = $('final');
+  if (S.finished) {
+    f.querySelector('.ds').textContent = 'Sõnum on avatud! Kas oled juba leidnud? 😉';
+    $('finalPrice').textContent = 'Loe uuesti 💌';
+    f.classList.add('affordable');
+  } else {
+    $('finalPrice').textContent = '🎁 ' + fmt(CONFIG.finalCost);
+    f.classList.toggle('affordable', S.presents >= CONFIG.finalCost);
+  }
+  $('reread').style.display = S.finished ? '' : 'none';
+
+  renderUpgrades();
+}
+
+// ---------- Actions ----------
+function gain(n) { S.presents += n; S.total += n; }
+
+function buyItem(it) {
+  const c = itemCost(it);
+  if (S.presents < c) return;
+  S.presents -= c;
+  S.owned[it.id]++;
+  if (S.owned[it.id] === 1) toast(`${it.icon === 'POODLE' ? '🐩' : it.icon} ${it.name} liitus meeskonnaga!`);
+  save(); render();
+}
+function buyUpgrade(u) {
+  if (has(u.id) || S.presents < u.cost) return;
+  S.presents -= u.cost;
+  S.upgrades.push(u.id);
+  toast(`${u.icon} ${u.name} ostetud!`);
+  save(); render();
+}
+
+const present = $('present');
+function onPresent(x, y) {
+  const v = clickValue();
+  gain(v);
+  S.clicks++;
+  present.classList.add('pop');
+  setTimeout(() => present.classList.remove('pop'), 70);
+  floater('+' + fmtRate(v), x, y);
+  if (Math.random() < 0.35) burst(x, y);
+  render();
+}
+present.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  onPresent(e.clientX, e.clientY);
+});
+present.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    const r = present.getBoundingClientRect();
+    onPresent(r.left + r.width / 2, r.top + r.height / 2);
+  }
+});
+
+function floater(text, x, y) {
+  const d = document.createElement('div');
+  d.className = 'floater';
+  d.textContent = text;
+  d.style.left = (x + (Math.random() * 30 - 15)) + 'px';
+  d.style.top = y + 'px';
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 900);
+}
+const BURST = ['❄️', '⭐', '🎁', '✨', '🔔'];
+function burst(x, y) {
+  for (let i = 0; i < 4; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = BURST[Math.floor(Math.random() * BURST.length)];
+    p.style.left = x + 'px'; p.style.top = y + 'px';
+    const a = Math.random() * Math.PI * 2, r = 50 + Math.random() * 60;
+    p.style.setProperty('--dx', Math.cos(a) * r + 'px');
+    p.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+}
+function toast(text) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = text;
+  $('toasts').appendChild(t);
+  setTimeout(() => t.remove(), 4000);
+  while ($('toasts').children.length > 3) $('toasts').firstChild.remove();
+}
+
+// ---------- Milestones ----------
+const MILESTONES = [
+  [100,     'Hea algus, Pookie! 🎄'],
+  [1000,    'Juba 1000 kingitust! Jõuluvana on muljet avaldatud. 🎅'],
+  [10000,   'Lumi liputab saba – 10 000 kingitust! 🐩'],
+  [100000,  '100 000! Isegi päkapikud ei suuda uskuda. 🧝'],
+  [300000,  'Pook on sinu üle väga uhke! ❤️'],
+  [600000,  'Poolel teel salajase sõnumini! 💌'],
+];
+function checkMilestones() {
+  for (const [n, text] of MILESTONES) {
+    if (S.total >= n && !S.milestones.includes(n)) {
+      S.milestones.push(n);
+      toast(text);
+    }
+  }
+  if (!S.finished && S.presents >= CONFIG.finalCost && !S.milestones.includes('final')) {
+    S.milestones.push('final');
+    toast('💌 Salajane sõnum on nüüd käeulatuses! Keri alla!');
+  }
+}
+
+// ---------- Lumi bonus event ----------
+const lumi = $('lumi');
+lumi.innerHTML = POODLE_SVG;
+let lumiTimer = null, lumiAnim = null;
+function scheduleLumi() {
+  const { minDelay, maxDelay } = CONFIG.lumiEvent;
+  const d = (minDelay + Math.random() * (maxDelay - minDelay)) * 1000;
+  clearTimeout(lumiTimer);
+  lumiTimer = setTimeout(runLumi, d);
+}
+function runLumi() {
+  if (S.finished || document.hidden) { scheduleLumi(); return; }
+  const fromLeft = Math.random() < 0.5;
+  const W = window.innerWidth;
+  const duration = 7000;
+  lumi.style.display = 'block';
+  lumi.style.bottom = (10 + Math.random() * 35) + '%';
+  lumi.classList.toggle('left', !fromLeft);
+  const start = performance.now();
+  const from = fromLeft ? -140 : W + 20;
+  const to = fromLeft ? W + 20 : -140;
+  cancelAnimationFrame(lumiAnim);
+  const step = now => {
+    const t = (now - start) / duration;
+    if (t >= 1) { hideLumi(); return; }
+    lumi.style.left = (from + (to - from) * t) + 'px';
+    lumiAnim = requestAnimationFrame(step);
+  };
+  lumiAnim = requestAnimationFrame(step);
+}
+function hideLumi() {
+  cancelAnimationFrame(lumiAnim);
+  lumi.style.display = 'none';
+  scheduleLumi();
+}
+lumi.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const { ppsSeconds, minClicks } = CONFIG.lumiEvent;
+  const bonus = Math.max(totalPps() * ppsSeconds, clickValue() * minClicks);
+  gain(bonus);
+  floater('+' + fmt(bonus) + ' 🐩', e.clientX, e.clientY);
+  burst(e.clientX, e.clientY); burst(e.clientX, e.clientY);
+  const lines = [
+    `Lumi tõi sulle ${fmt(bonus)} kingitust! Hea kutsu! 🐩`,
+    `Kohev boonus! +${fmt(bonus)} 🐩`,
+    `Lumi tahtis pai ja tõi ${fmt(bonus)} kingitust! 🐩`,
+  ];
+  toast(lines[Math.floor(Math.random() * lines.length)]);
+  hideLumi();
+  save(); render();
+});
+
+// ---------- Final message ----------
+const MESSAGE = `Pookie, palju õnne – sa said kõik kingitused kokku! 🎉
+
+Aga päris üllatus ei ole siin ekraanil. Lahenda mõistatus:
+
+Ma elan teie magamistoas, kuigi keegi mind sinna ei kutsunud.
+Mul on alati üks lemmikkoht – täpselt seal, kus sinu varbad mind pimedas üles leiavad.
+Sa oled minu otsa komistanud rohkem kordi, kui Lumi on maiust palunud,
+ja iga kord on Rihard lubanud: „Homme panen ära.“
+Ma käin tihti trennis, aga ise ma kunagi tugevamaks ei saa.
+Ja ausalt öeldes… ma lõhnan natuke. 🙈
+
+Seekord ära lükka mind jalaga eemale.
+Tõmba mu lukk lahti ja piilu sisse. 😉`;
+
+let typing = null;
+function openMessage(animate) {
+  $('msgModal').classList.add('open');
+  const el = $('msgText');
+  const close = $('closeMsg');
+  clearInterval(typing);
+  if (!animate) {
+    el.classList.remove('cursor');
+    el.textContent = MESSAGE;
+    close.style.display = '';
+    addSign();
+    return;
+  }
+  el.textContent = '';
+  el.classList.add('cursor');
+  close.style.display = 'none';
+  removeSign();
+  let i = 0;
+  const chars = Array.from(MESSAGE);
+  typing = setInterval(() => {
+    i += 1;
+    el.textContent = chars.slice(0, i).join('');
+    if (i >= chars.length) {
+      clearInterval(typing);
+      el.classList.remove('cursor');
+      addSign();
+      close.style.display = '';
+    }
+  }, 35);
+}
+function addSign() {
+  removeSign();
+  const s = document.createElement('p');
+  s.className = 'sign';
+  s.id = 'msgSign';
+  s.textContent = 'Häid jõule! Sinu Pook ❤️';
+  $('msgText').after(s);
+}
+function removeSign() { const s = $('msgSign'); if (s) s.remove(); }
+
+$('final').addEventListener('click', () => {
+  if (S.finished) { openMessage(false); return; }
+  if (S.presents < CONFIG.finalCost) {
+    toast(`Veel ${fmt(CONFIG.finalCost - S.presents)} kingitust puudu… 💌`);
+    return;
+  }
+  S.presents -= CONFIG.finalCost;
+  S.finished = true;
+  save(); render();
+  confetti();
+  openMessage(true);
+});
+$('closeMsg').addEventListener('click', () => $('msgModal').classList.remove('open'));
+$('reread').addEventListener('click', () => openMessage(false));
+
+function confetti() {
+  const set = ['🎁', '❤️', '🎄', '⭐', '❄️', '🐩', '💌'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.textContent = set[i % set.length];
+    c.style.left = Math.random() * 100 + 'vw';
+    const dur = 2.5 + Math.random() * 2.5;
+    c.style.animationDuration = dur + 's';
+    c.style.animationDelay = Math.random() * 1.5 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), (dur + 2) * 1000);
+  }
+}
+
+// ---------- Intro & reset ----------
+$('startBtn').addEventListener('click', () => {
+  S.seenIntro = true; save();
+  $('introModal').classList.remove('open');
+});
+$('reset').addEventListener('click', () => $('resetModal').classList.add('open'));
+$('resetNo').addEventListener('click', () => $('resetModal').classList.remove('open'));
+$('resetYes').addEventListener('click', () => {
+  S = fresh();
+  save();
+  shownUpgradeKey = '';
+  $('resetModal').classList.remove('open');
+  render();
+  $('introModal').classList.add('open');
+});
+
+// ---------- Game loop ----------
+let last = performance.now();
+setInterval(() => {
+  const now = performance.now();
+  // cap the step so leaving the tab open in the background doesn't skip the game
+  const dt = Math.min((now - last) / 1000, 1);
+  last = now;
+  const p = totalPps() * dt;
+  if (p > 0) gain(p);
+  checkMilestones();
+  render();
+}, 100);
+setInterval(save, 3000);
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.hidden) save(); last = performance.now(); });
+
+// ---------- Snow ----------
+(function snow() {
+  const c = $('snow'), ctx = c.getContext('2d');
+  let flakes = [], W, H;
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    c.style.width = W + 'px'; c.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(120, W * H / 9000));
+    flakes = Array.from({ length: n }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: 1 + Math.random() * 2.5, s: 0.3 + Math.random() * 1, w: Math.random() * Math.PI * 2,
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,0.85)';
+    for (const f of flakes) {
+      f.y += f.s; f.w += 0.01; f.x += Math.sin(f.w) * 0.4;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  window.addEventListener('resize', resize);
+  resize(); tick();
+})();
+
+// ---------- Start ----------
+buildItems();
+render();
+if (!S.seenIntro) $('introModal').classList.add('open');
+scheduleLumi();
+</script>
+</body>
+</html>
