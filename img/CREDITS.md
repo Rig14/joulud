@@ -1,5 +1,6 @@
 # Image credits
 
+- `lumi.jpg` – our own photo of Lumi.
 - `luna.jpg` – our own photo of Luna.
 - `peak.jpg` – our own screenshot from PEAK (Aggro Crab & Landfall).
 - `sims.jpg` – "The Sims plumbob" from the Stellar Symbols set on Global Symbols,
