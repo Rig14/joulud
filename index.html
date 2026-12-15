@@ -347,14 +347,14 @@
   </div>
 </div>
 
-<button id="lumi" aria-label="Lumi või Shiba"></button>
+<button id="lumi" aria-label="Lumi või Luna"></button>
 <div id="toasts"></div>
 
 <div class="modal" id="introModal">
   <div class="modal-card">
     <h3>Häid jõule, Pookie! 🎄</h3>
     <p>Jõuluvana töökojas on paras segadus ja keegi peab kingitusid kokku koguma. Õnneks oled sina kõige tublim!</p>
-    <p>🎁 Klõpsa suurt kingitust<br>🧝 Palka abilisi, kes koguvad sinu eest<br>🐩🐱 Hoia silm peal – <b>Lumi</b> ja <b>Shiba</b> võivad vahel mööda jalutada. Püüa nad kinni!</p>
+    <p>🎁 Klõpsa suurt kingitust<br>🧝 Palka abilisi, kes koguvad sinu eest<br>🐩🐱 Hoia silm peal – <b>Lumi</b> ja <b>Luna</b> võivad vahel mööda jalutada. Püüa nad kinni!</p>
     <p>Kui oled piisavalt kogunud, saad avada <b>salajase sõnumi</b>. 💌</p>
     <p class="sign">– Sinu Pook</p>
     <button class="btn" id="startBtn">Alustame! 🎅</button>
@@ -378,6 +378,7 @@
   </div>
 </div>
 
+<!-- Image credits: see img/CREDITS.md -->
 <script>
 /*CONFIG-START*/
 const CONFIG = {
@@ -386,8 +387,8 @@ const CONFIG = {
   items: [
     { id: 'elf',    icon: '🧝', name: 'Päkapikk',      base: 15,     pps: 0.45, desc: 'Pakib kingitusi. Natuke laisk, aga väga armas.' },
     { id: 'lumi', img: 'img/lumi.jpg',   icon: 'POODLE', emoji: '🐩', name: 'Lumi', base: 100, pps: 2.7, desc: 'Kõige kohevam abiline. Toob kingitusi hambus (natuke ligased).' },
-    { id: 'shiba', img: 'img/shiba.jpg',  icon: 'CAT', emoji: '🐱', name: 'Shiba', base: 650,   pps: 12.5, desc: 'Väike hall kohev tarkpea. Magab 20 tundi päevas, aga ülejäänud 4 tundi on väga tõhus.' },
-    { id: 'drp', img: 'img/drpepper.jpg',    icon: '🥤', name: 'Dr Pepper',     base: 3500,   pps: 54,   desc: 'Pookie lemmikkütus. Suhkur + mull = kiirem pakkimine.' },
+    { id: 'luna', img: 'img/luna.jpg',  icon: 'CAT', emoji: '🐱', name: 'Luna', base: 650,   pps: 12.5, desc: 'Suurte silmadega triibuline. Üks pilk ja sa annad talle kõik kingitused ise.' },
+    { id: 'drp', img: 'img/drpepper.jpg',    icon: '🥤', name: 'Creamy Dr Pepper', base: 3500, pps: 54, desc: 'Pookie lemmikkütus – Creamy Coconut! Suhkur + mull + kookos = kiirem pakkimine.' },
     { id: 'tasty', img: 'img/tastyjr.jpg',  icon: '🍔', name: 'Tasty Jr',      base: 18000,  pps: 215,  desc: 'Kõht täis, tuju hea – kingitused pakivad end ise.' },
     { id: 'sims', img: 'img/sims.jpg',   icon: 'PLUMBOB', emoji: '💚', name: 'Simsi pere', base: 90000, pps: 860, desc: 'Sul-sul! Ehitavad kingitustele maja. Keegi ei eemalda basseinist redelit, lubame.' },
     { id: 'peak', img: 'img/peak.jpg',   icon: '🧗', name: 'PEAK ronija',   base: 250000, pps: 2000, desc: 'Toob kingitusi otse mäetipust. Kui keegi kukub, tõmbame ta üles!' },
@@ -400,9 +401,9 @@ const CONFIG = {
     { id: 'pookie',  icon: '💖', name: 'Pookie jõud',         cost: 1000,    type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sest sa oled parim.' },
     { id: 'treat',   icon: '🦴', name: 'Lumi maiuspalad',     cost: 2500,    type: 'item', item: 'lumi', need: 5, mult: 2, desc: 'Lumi ×2. Hea kutsu saab preemia!' },
     { id: 'pook',    icon: '💪', name: 'Pook aitab klõpsata', cost: 8000,    type: 'clickPps', frac: 0.03, desc: 'Iga klõps annab lisaks 3% sinu sekunditoodangust.' },
-    { id: 'blanket', icon: '🛋️', name: 'Shiba soe tekk',      cost: 15000,   type: 'item', item: 'shiba', need: 5, mult: 2, desc: 'Shiba ×2. Kõige soojem koht radiaatori kõrval.' },
+    { id: 'kibble', icon: '🐟', name: 'Luna krõbinad',       cost: 15000,   type: 'item', item: 'luna', need: 5, mult: 2, desc: 'Luna ×2. Kauss on jälle täis – nüüd saab tööd teha.' },
     { id: 'elfcoco2',icon: '🍪', name: 'Päkapikkude piparkoogid', cost: 25000, type: 'item', item: 'elf', need: 15, mult: 3, desc: 'Päkapikud ×3. Nad töötavad küpsiste eest.' },
-    { id: 'cold',    icon: '🧊', name: 'Jääkülm Dr Pepper',    cost: 80000,   type: 'item', item: 'drp', need: 5, mult: 2, desc: 'Dr Pepper ×2. Ainult jääkülmalt!' },
+    { id: 'cold',    icon: '🧊', name: 'Jääkülm Dr Pepper',    cost: 80000,   type: 'item', item: 'drp', need: 5, mult: 2, desc: 'Creamy Dr Pepper ×2. Ainult jääkülmalt!' },
     { id: 'music',   icon: '🎶', name: 'Jõulumuusika',        cost: 150000,  type: 'all', mult: 1.5, desc: 'Kõik abilised ×1.5. Last Christmas mängib kordamööda.' },
     { id: 'treat2',  icon: '🧣', name: 'Lumi jõulusall',      cost: 200000,  type: 'item', item: 'lumi', need: 15, mult: 3, desc: 'Lumi ×3. Nii armas, et kõik tahavad aidata.' },
     { id: 'double',  icon: '🍟', name: 'Friikad kõrvale',     cost: 400000,  type: 'item', item: 'tasty', need: 5, mult: 2, desc: 'Tasty Jr ×2. Ja suur jook ka.' },
@@ -439,19 +440,19 @@ const POODLE_SVG = `
   <path d="M74 30 l10 -6 l2 8 z" fill="#d62839"/>
 </svg>`;
 
-// Shiba: small, older, fluffy grey cat
+// Luna: brown tabby cat with big eyes (fallback if img/luna.jpg is missing)
 const CAT_SVG = `
 <svg viewBox="0 0 120 100" xmlns="http://www.w3.org/2000/svg">
-  <path d="M34 66 C14 62, 8 44, 18 28" stroke="#8e959e" stroke-width="13" fill="none" stroke-linecap="round"/>
-  <path d="M34 66 C14 62, 8 44, 18 28" stroke="#a7adb5" stroke-width="7" fill="none" stroke-linecap="round"/>
-  <g fill="#9aa1aa" stroke="#7d848d" stroke-width="1.2">
+  <path d="M34 66 C14 62, 8 44, 18 28" stroke="#5a4330" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M34 66 C14 62, 8 44, 18 28" stroke="#7a5c40" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <g fill="#7a5c40" stroke="#4a3626" stroke-width="1.2">
     <rect x="40" y="70" width="9" height="16" rx="4.5"/>
     <rect x="52" y="72" width="9" height="14" rx="4.5"/>
     <rect x="68" y="72" width="9" height="14" rx="4.5"/>
     <rect x="80" y="70" width="9" height="16" rx="4.5"/>
   </g>
-  <g fill="#c3c8ce"><ellipse cx="44.5" cy="87" rx="6" ry="3.5"/><ellipse cx="56.5" cy="87" rx="6" ry="3.5"/><ellipse cx="72.5" cy="87" rx="6" ry="3.5"/><ellipse cx="84.5" cy="87" rx="6" ry="3.5"/></g>
-  <g fill="#9aa1aa" stroke="#7d848d" stroke-width="1.2">
+  <g fill="#e9dccb"><ellipse cx="44.5" cy="87" rx="6" ry="3.5"/><ellipse cx="56.5" cy="87" rx="6" ry="3.5"/><ellipse cx="72.5" cy="87" rx="6" ry="3.5"/><ellipse cx="84.5" cy="87" rx="6" ry="3.5"/></g>
+  <g fill="#7a5c40" stroke="#4a3626" stroke-width="1.2">
     <circle cx="42" cy="62" r="13"/><circle cx="54" cy="58" r="14"/><circle cx="67" cy="58" r="14"/><circle cx="80" cy="62" r="13"/>
     <circle cx="50" cy="70" r="10"/><circle cx="72" cy="70" r="10"/>
     <path d="M78 34 L80 14 L92 28 Z"/>
@@ -461,10 +462,10 @@ const CAT_SVG = `
   </g>
   <path d="M81 30 L82 19 L89 27 Z" fill="#e8b4b8"/>
   <path d="M99 27 L106 19 L107 30 Z" fill="#e8b4b8"/>
-  <ellipse cx="94" cy="53" rx="10" ry="7" fill="#d5d9de"/>
-  <!-- sleepy, content old-cat eyes -->
-  <path d="M84 43 q4 4 8 0" stroke="#3b3f44" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-  <path d="M97 43 q4 4 8 0" stroke="#3b3f44" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <ellipse cx="94" cy="53" rx="10" ry="7" fill="#e9dccb"/>
+  <g stroke="#4a3626" stroke-width="2" stroke-linecap="round"><path d="M89 30 v6"/><path d="M94 29 v7"/><path d="M99 30 v6"/></g>
+  <circle cx="87" cy="43" r="5" fill="#1d1612"/><circle cx="101" cy="43" r="5" fill="#1d1612"/>
+  <circle cx="88.5" cy="41.5" r="1.6" fill="#fff"/><circle cx="102.5" cy="41.5" r="1.6" fill="#fff"/>
   <path d="M92 49 h4 l-2 3 z" fill="#d98c95"/>
   <path d="M94 52 q-2 3 -5 2 M94 52 q2 3 5 2" stroke="#5a5f66" stroke-width="1.2" fill="none"/>
   <g stroke="#eef0f2" stroke-width="0.9"><path d="M86 52 L72 49"/><path d="M86 54 L72 56"/><path d="M102 52 L116 49"/><path d="M102 54 L116 56"/></g>
@@ -728,7 +729,7 @@ const MILESTONES = [
   [100,     'Hea algus, Pookie! 🎄'],
   [1000,    'Juba 1000 kingitust! Jõuluvana on muljet avaldatud. 🎅'],
   [10000,   'Lumi liputab saba – 10 000 kingitust! 🐩'],
-  [100000,  '100 000! Isegi Shiba ärkas uinakust üles. 🐱'],
+  [100000,  '100 000! Luna tegi suured silmad. 🐱'],
   [300000,  'Pook on sinu üle väga uhke! ❤️'],
   [600000,  'Poolel teel salajase sõnumini! 💌'],
 ];
@@ -745,18 +746,17 @@ function checkMilestones() {
   }
 }
 
-// ---------- Pet bonus event (Lumi or Shiba crosses the screen) ----------
+// ---------- Pet bonus event (Lumi or Luna crosses the screen) ----------
 const PETS = [
   { svg: POODLE_SVG, img: 'img/lumi.jpg', emoji: '🐩', duration: 7000, hop: '0.35s', lines: [
     b => `Lumi tõi sulle ${b} kingitust! Hea kutsu! 🐩`,
     b => `Kohev boonus! +${b} 🐩`,
     b => `Lumi tahtis pai ja tõi ${b} kingitust! 🐩`,
   ] },
-  // Shiba is older, so a slower stroll (and easier to catch)
-  { svg: CAT_SVG, img: 'img/shiba.jpg', emoji: '🐱', duration: 10000, hop: '0.6s', lines: [
-    b => `Shiba ärkas uinakust ja tõi ${b} kingitust! 🐱`,
+  { svg: CAT_SVG, img: 'img/luna.jpg', emoji: '🐱', duration: 8000, hop: '0.45s', lines: [
+    b => `Luna tõi sulle ${b} kingitust! 🐱`,
     b => `Nurr-nurr! +${b} kingitust 🐱`,
-    b => `Shiba lubas end paitada. See on haruldane! +${b} 🐱`,
+    b => `Luna vaatas sind suurte silmadega ja sa andsid alla. +${b} 🐱`,
   ] },
 ];
 let pet = PETS[0];
