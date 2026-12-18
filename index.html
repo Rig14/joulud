@@ -354,7 +354,7 @@
   <div class="modal-card">
     <h3>Häid jõule, Pookie! 🎄</h3>
     <p>Jõuluvana töökojas on paras segadus ja keegi peab kingitusid kokku koguma. Õnneks oled sina kõige tublim!</p>
-    <p>🎁 Klõpsa suurt kingitust<br>🧝 Palka abilisi, kes koguvad sinu eest<br>🐩🐱 Hoia silm peal – <b>Lumi</b> ja <b>Luna</b> võivad vahel mööda jalutada. Püüa nad kinni!</p>
+    <p>🎁 Klõpsa suurt kingitust<br>🐾 Palka abilisi, kes koguvad sinu eest<br>🐩🐱 Hoia silm peal – <b>Lumi</b> ja <b>Luna</b> võivad vahel mööda jalutada. Püüa nad kinni!</p>
     <p>Kui oled piisavalt kogunud, saad avada <b>salajase sõnumi</b>. 💌</p>
     <p class="sign">– Sinu Pook</p>
     <button class="btn" id="startBtn">Alustame! 🎅</button>
@@ -383,33 +383,34 @@
 /*CONFIG-START*/
 const CONFIG = {
   costGrowth: 1.15,
-  finalCost: 1200000,
+  finalCost: 3000000,
   items: [
-    { id: 'elf',    icon: '🧝', name: 'Päkapikk',      base: 15,     pps: 0.45, desc: 'Pakib kingitusi. Natuke laisk, aga väga armas.' },
-    { id: 'lumi', img: 'img/lumi.jpg',   icon: 'POODLE', emoji: '🐩', name: 'Lumi', base: 100, pps: 2.7, desc: 'Kõige kohevam abiline. Toob kingitusi hambus (natuke ligased).' },
-    { id: 'luna', img: 'img/luna.jpg',  icon: 'CAT', emoji: '🐱', name: 'Luna', base: 650,   pps: 12.5, desc: 'Suurte silmadega triibuline. Üks pilk ja sa annad talle kõik kingitused ise.' },
-    { id: 'drp', img: 'img/drpepper.jpg',    icon: '🥤', name: 'Dr Pepper & Cream Soda', base: 3500, pps: 54, desc: 'Pookie lemmikkütus! Kreemjas mull = kiirem pakkimine.' },
-    { id: 'tasty', img: 'img/tastyjr.jpg',  icon: '🍔', name: 'Tasty Jr',      base: 18000,  pps: 215,  desc: 'Kõht täis, tuju hea – kingitused pakivad end ise.' },
-    { id: 'sims', img: 'img/sims.jpg',   icon: 'PLUMBOB', emoji: '💚', name: 'Simsi pere', base: 90000, pps: 860, desc: 'Sul-sul! Ehitavad kingitustele maja. Keegi ei eemalda basseinist redelit, lubame.' },
-    { id: 'peak', img: 'img/peak.jpg',   icon: '🧗', name: 'PEAK ronija',   base: 250000, pps: 2000, desc: 'Toob kingitusi otse mäetipust. Kui keegi kukub, tõmbame ta üles!' },
-    { id: 'santa',  icon: '🎅', name: 'Jõuluvana ise', base: 700000, pps: 6000, desc: 'Isiklikult. Ta teab, et sa oled olnud väga tubli.' },
+    { id: 'lumi', img: 'img/lumi.jpg',   icon: 'POODLE', emoji: '🐩', name: 'Lumi', base: 38, pps: 0.5, desc: 'Kõige kohevam abiline. Toob kingitusi hambus (natuke ligased).' },
+    { id: 'luna', img: 'img/luna.jpg',  icon: 'CAT', emoji: '🐱', name: 'Luna', base: 250,   pps: 2.7, desc: 'Suurte silmadega triibuline. Üks pilk ja sa annad talle kõik kingitused ise.' },
+    { id: 'ohuhu', img: 'img/ohuhu.jpg', icon: '🖍️', name: 'Ohuhu markerid', base: 1600, pps: 12.5, desc: 'Pookie lemmikmarkerid. Iga värvitud lehekülg hubases värviraamatus = üks kingitus juures.' },
+    { id: 'drp', img: 'img/drpepper.jpg',    icon: '🥤', name: 'Dr Pepper & Cream Soda', base: 8800, pps: 54, desc: 'Pookie lemmikkütus! Kreemjas mull = kiirem pakkimine.' },
+    { id: 'tasty', img: 'img/tastyjr.jpg',  icon: '🍔', name: 'Tasty Jr',      base: 45000,  pps: 215,  desc: 'Kõht täis, tuju hea – kingitused pakivad end ise.' },
+    { id: 'sims', img: 'img/sims.jpg',   icon: 'PLUMBOB', emoji: '💚', name: 'Simsi pere', base: 220000, pps: 860, desc: 'Sul-sul! Ehitavad kingitustele maja. Keegi ei eemalda basseinist redelit, lubame.' },
+    { id: 'repo', img: 'img/repo.jpg', icon: '🤖', name: 'REPO robot', base: 380000, pps: 1350, desc: 'Toob kingitused ettevaatlikult kärru… enamasti. Kui midagi kukub, läheb hind alla.' },
+    { id: 'peak', img: 'img/peak.jpg',   icon: '🧗', name: 'PEAK ronija',   base: 620000, pps: 2000, desc: 'Toob kingitusi otse mäetipust. Kui keegi kukub, tõmbame ta üles!' },
+    { id: 'shiba', img: 'img/shiba.jpg', icon: '🐈', name: 'Shiba', base: 1800000, pps: 6000, desc: 'Kohev hall pilvekass, kes valvab kõike taevast. Kui Shiba vaatab, ei julge ükski kingitus pakkimata jääda.' },
   ],
   // type: click (click multiplier), clickPps (adds % of pps to each click), item (multiplies one item), all (multiplies everything)
   upgrades: [
-    { id: 'gloves',  icon: '🧤', name: 'Soojad kindad',       cost: 60,      type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sõrmed ei külmu.' },
-    { id: 'elfcoco', icon: '☕', name: 'Päkapikkude kakao',   cost: 400,     type: 'item', item: 'elf', need: 5,  mult: 2, desc: 'Päkapikud ×2. Vahukommidega!' },
-    { id: 'pookie',  icon: '💖', name: 'Pookie jõud',         cost: 1000,    type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sest sa oled parim.' },
-    { id: 'treat',   icon: '🦴', name: 'Lumi maiuspalad',     cost: 2500,    type: 'item', item: 'lumi', need: 5, mult: 2, desc: 'Lumi ×2. Hea kutsu saab preemia!' },
-    { id: 'pook',    icon: '💪', name: 'Pook aitab klõpsata', cost: 8000,    type: 'clickPps', frac: 0.03, desc: 'Iga klõps annab lisaks 3% sinu sekunditoodangust.' },
-    { id: 'kibble', icon: '🐟', name: 'Luna krõbinad',       cost: 15000,   type: 'item', item: 'luna', need: 5, mult: 2, desc: 'Luna ×2. Kauss on jälle täis – nüüd saab tööd teha.' },
-    { id: 'elfcoco2',icon: '🍪', name: 'Päkapikkude piparkoogid', cost: 25000, type: 'item', item: 'elf', need: 15, mult: 3, desc: 'Päkapikud ×3. Nad töötavad küpsiste eest.' },
-    { id: 'cold',    icon: '🧊', name: 'Jääkülm Dr Pepper',    cost: 80000,   type: 'item', item: 'drp', need: 5, mult: 2, desc: 'Dr Pepper & Cream Soda ×2. Ainult jääkülmalt!' },
-    { id: 'music',   icon: '🎶', name: 'Jõulumuusika',        cost: 150000,  type: 'all', mult: 1.5, desc: 'Kõik abilised ×1.5. Last Christmas mängib kordamööda.' },
-    { id: 'treat2',  icon: '🧣', name: 'Lumi jõulusall',      cost: 200000,  type: 'item', item: 'lumi', need: 15, mult: 3, desc: 'Lumi ×3. Nii armas, et kõik tahavad aidata.' },
-    { id: 'double',  icon: '🍟', name: 'Friikad kõrvale',     cost: 400000,  type: 'item', item: 'tasty', need: 5, mult: 2, desc: 'Tasty Jr ×2. Ja suur jook ka.' },
-    { id: 'magic',   icon: '✨', name: 'Jõulumaagia',         cost: 600000,  type: 'clickPps', frac: 0.05, desc: 'Iga klõps annab lisaks 5% sinu sekunditoodangust.' },
-    { id: 'rope',    icon: '🪢', name: 'Lisaköis',            cost: 800000,  type: 'item', item: 'peak', need: 2, mult: 2, desc: 'PEAK ronijad ×2. Keegi ei jää mäele maha!' },
-    { id: 'motherlode', icon: '💰', name: 'motherlode',       cost: 1000000, type: 'item', item: 'sims', need: 5, mult: 2, desc: 'Simsi pere ×2. Sisestasid petukoodi – nüüd on nad rikkad.' },
+    { id: 'gloves',  icon: '🧤', name: 'Soojad kindad',       cost: 150,      type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sõrmed ei külmu.' },
+    { id: 'treat',   icon: '🦴', name: 'Lumi maiuspalad',     cost: 1000,    type: 'item', item: 'lumi', need: 5, mult: 2, desc: 'Lumi ×2. Hea kutsu saab preemia!' },
+    { id: 'pookie',  icon: '💖', name: 'Pookie jõud',         cost: 2500,    type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sest sa oled parim.' },
+    { id: 'kibble', icon: '🐟', name: 'Luna krõbinad',       cost: 6200,   type: 'item', item: 'luna', need: 5, mult: 2, desc: 'Luna ×2. Kauss on jälle täis – nüüd saab tööd teha.' },
+    { id: 'pook',    icon: '💪', name: 'Pook aitab klõpsata', cost: 20000,    type: 'clickPps', frac: 0.03, desc: 'Iga klõps annab lisaks 3% sinu sekunditoodangust.' },
+    { id: 'books',   icon: '📚', name: 'Uued hubased värviraamatud', cost: 38000, type: 'item', item: 'ohuhu', need: 5, mult: 2, desc: 'Ohuhu markerid ×2. Nii palju armsaid lehekülgi, mida värvida!' },
+    { id: 'treat2',  icon: '🧣', name: 'Lumi jõulusall',      cost: 62000,  type: 'item', item: 'lumi', need: 15, mult: 3, desc: 'Lumi ×3. Nii armas, et kõik tahavad aidata.' },
+    { id: 'cold',    icon: '🧊', name: 'Jääkülm Dr Pepper',    cost: 200000,   type: 'item', item: 'drp', need: 5, mult: 2, desc: 'Dr Pepper & Cream Soda ×2. Ainult jääkülmalt!' },
+    { id: 'music',   icon: '🎶', name: 'Jõulumuusika',        cost: 380000,  type: 'all', mult: 1.5, desc: 'Kõik abilised ×1.5. Last Christmas mängib kordamööda.' },
+    { id: 'double',  icon: '🍟', name: 'Friikad kõrvale',     cost: 1000000,  type: 'item', item: 'tasty', need: 5, mult: 2, desc: 'Tasty Jr ×2. Ja suur jook ka.' },
+    { id: 'magic',   icon: '✨', name: 'Jõulumaagia',         cost: 1500000,  type: 'clickPps', frac: 0.05, desc: 'Iga klõps annab lisaks 5% sinu sekunditoodangust.' },
+    { id: 'cart',    icon: '🛒', name: 'Kärru!', cost: 1800000, type: 'item', item: 'repo', need: 5, mult: 2, desc: 'REPO robotid ×2. Lõpuks keegi, kes käru ei unusta.' },
+    { id: 'rope',    icon: '🪢', name: 'Lisaköis',            cost: 2000000,  type: 'item', item: 'peak', need: 2, mult: 2, desc: 'PEAK ronijad ×2. Keegi ei jää mäele maha!' },
+    { id: 'motherlode', icon: '💰', name: 'motherlode',       cost: 2500000, type: 'item', item: 'sims', need: 5, mult: 2, desc: 'Simsi pere ×2. Sisestasid petukoodi – nüüd on nad rikkad.' },
   ],
   lumiEvent: { minDelay: 45, maxDelay: 90, ppsSeconds: 20, minClicks: 60 },
 };
@@ -622,9 +623,7 @@ function render() {
   CONFIG.items.forEach((it, idx) => {
     const e = itemEls[it.id];
     const cost = itemCost(it);
-    // reveal items one step beyond what has been reached
-    const prev = CONFIG.items[idx - 1];
-    const revealed = idx === 0 || S.owned[it.id] > 0 || (prev && S.owned[prev.id] > 0) || S.total >= it.base * 0.5;
+    const revealed = isRevealed(it);
     e.root.classList.toggle('hidden-item', !revealed);
     e.nm.textContent = revealed ? it.name : '???';
     e.ds.textContent = revealed ? it.desc : 'Kogu rohkem kingitusi, et see avada…';
@@ -653,9 +652,16 @@ function render() {
 // ---------- Actions ----------
 function gain(n) { S.presents += n; S.total += n; }
 
+// a helper unlocks once the previous one has been bought
+function isRevealed(it) {
+  const idx = CONFIG.items.indexOf(it);
+  const prev = CONFIG.items[idx - 1];
+  return idx === 0 || S.owned[it.id] > 0 || S.owned[prev.id] > 0;
+}
+
 function buyItem(it) {
   const c = itemCost(it);
-  if (S.presents < c) return;
+  if (!isRevealed(it) || S.presents < c) return;
   S.presents -= c;
   S.owned[it.id]++;
   if (S.owned[it.id] === 1) toast(`${it.emoji || it.icon} ${it.name} liitus meeskonnaga!`);
@@ -730,8 +736,8 @@ const MILESTONES = [
   [1000,    'Juba 1000 kingitust! Jõuluvana on muljet avaldatud. 🎅'],
   [10000,   'Lumi liputab saba – 10 000 kingitust! 🐩'],
   [100000,  '100 000! Luna tegi suured silmad. 🐱'],
-  [300000,  'Pook on sinu üle väga uhke! ❤️'],
-  [600000,  'Poolel teel salajase sõnumini! 💌'],
+  [750000,  'Pook on sinu üle väga uhke! ❤️'],
+  [1500000, 'Poolel teel salajase sõnumini! 💌'],
 ];
 function checkMilestones() {
   for (const [n, text] of MILESTONES) {
