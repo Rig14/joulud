@@ -5,6 +5,7 @@
 - `shiba.jpg` – our own photo of Shiba.
 - `peak.jpg` – our own screenshot from PEAK (Aggro Crab & Landfall).
 - `repo.jpg` – our own screenshot from R.E.P.O. (semiwork).
+- `vase.png` – vase from R.E.P.O. (semiwork), picture provided by us.
 - `sims.jpg` – "The Sims plumbob" from the Stellar Symbols set on Global Symbols,
   licensed CC BY-SA 4.0: https://globalsymbols.com/symbolsets/stellar-symbols/symbols/53006
 - `drpepper.jpg` – Dr Pepper & Cream Soda can product photo. © Keurig Dr Pepper.

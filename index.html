@@ -45,6 +45,12 @@
     grid-template-columns: 1fr;
     gap: 14px;
   }
+  /* on phones, flatten the left column so the stats bar stays stuck while scrolling the shop */
+  @media (max-width: 859px) {
+    .app { gap: 0; }
+    .left { display: contents; }
+    .right { margin-top: 14px; }
+  }
   @media (min-width: 860px) {
     .app { grid-template-columns: 1fr 1fr; align-items: start; padding-top: 20px; }
     .left { position: sticky; top: 20px; }
@@ -218,6 +224,19 @@
   #lumi.left svg { transform: scaleX(-1); }
   @keyframes hop { from { translate: 0 0; } to { translate: 0 -10px; } }
 
+  #vase {
+    position: fixed; top: -140px; left: 50%; z-index: 40;
+    width: 64px; height: 142px; cursor: pointer; display: none;
+    background: none; border: none; padding: 0;
+    filter: drop-shadow(0 0 12px rgba(120,170,255,0.9));
+  }
+  #vase img { width: 100%; height: 100%; display: block; pointer-events: none; }
+  .shard {
+    position: fixed; z-index: 41; pointer-events: none; font-size: 30px;
+    animation: shard 0.9s ease-out forwards;
+  }
+  @keyframes shard { to { transform: translate(var(--dx), var(--dy)) rotate(200deg); opacity: 0; } }
+
   /* Toasts */
   #toasts {
     position: fixed; left: 50%; top: 12px; transform: translateX(-50%);
@@ -348,6 +367,7 @@
 </div>
 
 <button id="lumi" aria-label="Lumi või Luna"></button>
+<button id="vase" aria-label="REPO vaas"><img src="img/vase.png" alt=""></button>
 <div id="toasts"></div>
 
 <div class="modal" id="introModal">
@@ -383,36 +403,38 @@
 /*CONFIG-START*/
 const CONFIG = {
   costGrowth: 1.15,
-  finalCost: 3000000,
+  finalCost: 1600000,
   items: [
-    { id: 'lumi', img: 'img/lumi.jpg',   icon: 'POODLE', emoji: '🐩', name: 'Lumi', base: 38, pps: 0.5, desc: 'Kõige kohevam abiline. Toob kingitusi hambus (natuke ligased).' },
-    { id: 'luna', img: 'img/luna.jpg',  icon: 'CAT', emoji: '🐱', name: 'Luna', base: 250,   pps: 2.7, desc: 'Suurte silmadega triibuline. Üks pilk ja sa annad talle kõik kingitused ise.' },
-    { id: 'ohuhu', img: 'img/ohuhu.jpg', icon: '🖍️', name: 'Ohuhu markerid', base: 1600, pps: 12.5, desc: 'Pookie lemmikmarkerid. Iga värvitud lehekülg hubases värviraamatus = üks kingitus juures.' },
-    { id: 'drp', img: 'img/drpepper.jpg',    icon: '🥤', name: 'Dr Pepper & Cream Soda', base: 8800, pps: 54, desc: 'Pookie lemmikkütus! Kreemjas mull = kiirem pakkimine.' },
-    { id: 'tasty', img: 'img/tastyjr.jpg',  icon: '🍔', name: 'Tasty Jr',      base: 45000,  pps: 215,  desc: 'Kõht täis, tuju hea – kingitused pakivad end ise.' },
-    { id: 'sims', img: 'img/sims.jpg',   icon: 'PLUMBOB', emoji: '💚', name: 'Simsi pere', base: 220000, pps: 860, desc: 'Sul-sul! Ehitavad kingitustele maja. Keegi ei eemalda basseinist redelit, lubame.' },
-    { id: 'repo', img: 'img/repo.jpg', icon: '🤖', name: 'REPO robot', base: 380000, pps: 1350, desc: 'Toob kingitused ettevaatlikult kärru… enamasti. Kui midagi kukub, läheb hind alla.' },
-    { id: 'peak', img: 'img/peak.jpg',   icon: '🧗', name: 'PEAK ronija',   base: 620000, pps: 2000, desc: 'Toob kingitusi otse mäetipust. Kui keegi kukub, tõmbame ta üles!' },
-    { id: 'shiba', img: 'img/shiba.jpg', icon: '🐈', name: 'Shiba', base: 1800000, pps: 6000, desc: 'Kohev hall pilvekass, kes valvab kõike taevast. Kui Shiba vaatab, ei julge ükski kingitus pakkimata jääda.' },
+    { id: 'lumi', img: 'img/lumi.jpg',   icon: 'POODLE', emoji: '🐩', name: 'Lumi', base: 20, pps: 0.5, desc: 'Kõige kohevam abiline. Toob kingitusi hambus (natuke ligased).' },
+    { id: 'luna', img: 'img/luna.jpg',  icon: 'CAT', emoji: '🐱', name: 'Luna', base: 130,   pps: 2.7, desc: 'Suurte silmadega triibuline. Üks pilk ja sa annad talle kõik kingitused ise.' },
+    { id: 'ohuhu', img: 'img/ohuhu.jpg', icon: '🖍️', name: 'Ohuhu markerid', base: 830, pps: 12.5, desc: 'Pookie lemmikmarkerid. Iga värvitud lehekülg hubases värviraamatus = üks kingitus juures.' },
+    { id: 'drp', img: 'img/drpepper.jpg',    icon: '🥤', name: 'Dr Pepper & Cream Soda', base: 4600, pps: 54, desc: 'Pookie lemmikkütus! Kreemjas mull = kiirem pakkimine.' },
+    { id: 'tasty', img: 'img/tastyjr.jpg',  icon: '🍔', name: 'Tasty Jr',      base: 23000,  pps: 215,  desc: 'Kõht täis, tuju hea – kingitused pakivad end ise.' },
+    { id: 'sims', img: 'img/sims.jpg',   icon: 'PLUMBOB', emoji: '💚', name: 'Simsi pere', base: 110000, pps: 860, desc: 'Sul-sul! Ehitavad kingitustele maja. Keegi ei eemalda basseinist redelit, lubame.' },
+    { id: 'repo', img: 'img/repo.jpg', icon: '🤖', name: 'REPO robot', base: 200000, pps: 1350, desc: 'Toob kingitused ettevaatlikult kärru… enamasti. Kui midagi kukub, läheb hind alla.' },
+    { id: 'peak', img: 'img/peak.jpg',   icon: '🧗', name: 'PEAK ronija',   base: 320000, pps: 2000, desc: 'Toob kingitusi otse mäetipust. Kui keegi kukub, tõmbame ta üles!' },
+    { id: 'shiba', img: 'img/shiba.jpg', icon: '🐈', name: 'Shiba', base: 940000, pps: 6000, desc: 'Kohev hall pilvekass, kes valvab kõike taevast. Kui Shiba vaatab, ei julge ükski kingitus pakkimata jääda.' },
   ],
   // type: click (click multiplier), clickPps (adds % of pps to each click), item (multiplies one item), all (multiplies everything)
   upgrades: [
-    { id: 'gloves',  icon: '🧤', name: 'Soojad kindad',       cost: 150,      type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sõrmed ei külmu.' },
-    { id: 'treat',   icon: '🦴', name: 'Lumi maiuspalad',     cost: 1000,    type: 'item', item: 'lumi', need: 5, mult: 2, desc: 'Lumi ×2. Hea kutsu saab preemia!' },
-    { id: 'pookie',  icon: '💖', name: 'Pookie jõud',         cost: 2500,    type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sest sa oled parim.' },
-    { id: 'kibble', icon: '🐟', name: 'Luna krõbinad',       cost: 6200,   type: 'item', item: 'luna', need: 5, mult: 2, desc: 'Luna ×2. Kauss on jälle täis – nüüd saab tööd teha.' },
-    { id: 'pook',    icon: '💪', name: 'Pook aitab klõpsata', cost: 20000,    type: 'clickPps', frac: 0.03, desc: 'Iga klõps annab lisaks 3% sinu sekunditoodangust.' },
-    { id: 'books',   icon: '📚', name: 'Uued hubased värviraamatud', cost: 38000, type: 'item', item: 'ohuhu', need: 5, mult: 2, desc: 'Ohuhu markerid ×2. Nii palju armsaid lehekülgi, mida värvida!' },
-    { id: 'treat2',  icon: '🧣', name: 'Lumi jõulusall',      cost: 62000,  type: 'item', item: 'lumi', need: 15, mult: 3, desc: 'Lumi ×3. Nii armas, et kõik tahavad aidata.' },
-    { id: 'cold',    icon: '🧊', name: 'Jääkülm Dr Pepper',    cost: 200000,   type: 'item', item: 'drp', need: 5, mult: 2, desc: 'Dr Pepper & Cream Soda ×2. Ainult jääkülmalt!' },
-    { id: 'music',   icon: '🎶', name: 'Jõulumuusika',        cost: 380000,  type: 'all', mult: 1.5, desc: 'Kõik abilised ×1.5. Last Christmas mängib kordamööda.' },
-    { id: 'double',  icon: '🍟', name: 'Friikad kõrvale',     cost: 1000000,  type: 'item', item: 'tasty', need: 5, mult: 2, desc: 'Tasty Jr ×2. Ja suur jook ka.' },
-    { id: 'magic',   icon: '✨', name: 'Jõulumaagia',         cost: 1500000,  type: 'clickPps', frac: 0.05, desc: 'Iga klõps annab lisaks 5% sinu sekunditoodangust.' },
-    { id: 'cart',    icon: '🛒', name: 'Kärru!', cost: 1800000, type: 'item', item: 'repo', need: 5, mult: 2, desc: 'REPO robotid ×2. Lõpuks keegi, kes käru ei unusta.' },
-    { id: 'rope',    icon: '🪢', name: 'Lisaköis',            cost: 2000000,  type: 'item', item: 'peak', need: 2, mult: 2, desc: 'PEAK ronijad ×2. Keegi ei jää mäele maha!' },
-    { id: 'motherlode', icon: '💰', name: 'motherlode',       cost: 2500000, type: 'item', item: 'sims', need: 5, mult: 2, desc: 'Simsi pere ×2. Sisestasid petukoodi – nüüd on nad rikkad.' },
+    { id: 'gloves',  icon: '🧤', name: 'Soojad kindad',       cost: 78,      type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sõrmed ei külmu.' },
+    { id: 'treat',   icon: '🦴', name: 'Lumi maiuspalad',     cost: 520,    type: 'item', item: 'lumi', need: 5, mult: 2, desc: 'Lumi ×2. Hea kutsu saab preemia!' },
+    { id: 'pookie',  icon: '💖', name: 'Pookie jõud',         cost: 1300,    type: 'click', mult: 2,  desc: 'Klõpsud ×2. Sest sa oled parim.' },
+    { id: 'kibble', icon: '🐟', name: 'Luna krõbinad',       cost: 3200,   type: 'item', item: 'luna', need: 5, mult: 2, desc: 'Luna ×2. Kauss on jälle täis – nüüd saab tööd teha.' },
+    { id: 'pook',    icon: '💪', name: 'Pook aitab klõpsata', cost: 10000,    type: 'clickPps', frac: 0.03, desc: 'Iga klõps annab lisaks 3% sinu sekunditoodangust.' },
+    { id: 'books',   icon: '📚', name: 'Uued hubased värviraamatud', cost: 20000, type: 'item', item: 'ohuhu', need: 5, mult: 2, desc: 'Ohuhu markerid ×2. Nii palju armsaid lehekülgi, mida värvida!' },
+    { id: 'treat2',  icon: '🧣', name: 'Lumi jõulusall',      cost: 32000,  type: 'item', item: 'lumi', need: 15, mult: 3, desc: 'Lumi ×3. Nii armas, et kõik tahavad aidata.' },
+    { id: 'cold',    icon: '🧊', name: 'Jääkülm Dr Pepper',    cost: 100000,   type: 'item', item: 'drp', need: 5, mult: 2, desc: 'Dr Pepper & Cream Soda ×2. Ainult jääkülmalt!' },
+    { id: 'music',   icon: '🎶', name: 'Jõulumuusika',        cost: 200000,  type: 'all', mult: 1.5, desc: 'Kõik abilised ×1.5. Last Christmas mängib kordamööda.' },
+    { id: 'double',  icon: '🍟', name: 'Friikad kõrvale',     cost: 520000,  type: 'item', item: 'tasty', need: 5, mult: 2, desc: 'Tasty Jr ×2. Ja suur jook ka.' },
+    { id: 'magic',   icon: '✨', name: 'Jõulumaagia',         cost: 780000,  type: 'clickPps', frac: 0.05, desc: 'Iga klõps annab lisaks 5% sinu sekunditoodangust.' },
+    { id: 'cart',    icon: '🛒', name: 'Kärru!', cost: 940000, type: 'item', item: 'repo', need: 5, mult: 2, desc: 'REPO robotid ×2. Lõpuks keegi, kes käru ei unusta.' },
+    { id: 'rope',    icon: '🪢', name: 'Lisaköis',            cost: 1000000,  type: 'item', item: 'peak', need: 2, mult: 2, desc: 'PEAK ronijad ×2. Keegi ei jää mäele maha!' },
+    { id: 'motherlode', icon: '💰', name: 'motherlode',       cost: 1300000, type: 'item', item: 'sims', need: 5, mult: 2, desc: 'Simsi pere ×2. Sisestasid petukoodi – nüüd on nad rikkad.' },
   ],
   lumiEvent: { minDelay: 45, maxDelay: 90, ppsSeconds: 20, minClicks: 60 },
+  // a REPO vase falls from the top of the screen; catch it before it hits the floor
+  vaseEvent: { minDelay: 80, maxDelay: 140, fallSeconds: 6, ppsSeconds: 20, minClicks: 60 },
 };
 /*CONFIG-END*/
 
@@ -649,6 +671,94 @@ function render() {
   renderUpgrades();
 }
 
+// ---------- Sound & vibration ----------
+// Sounds are synthesized with Web Audio, so there are no audio files to load.
+const FX = (() => {
+  const canVibe = typeof navigator.vibrate === 'function';
+  let ctx = null, master = null;
+
+  function audio() {
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
+      master = ctx.createGain();
+      master.gain.value = 0.5;
+      master.connect(ctx.destination);
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  // a single note with a quick attack and exponential fade
+  function note(freq, at, dur, { type = 'sine', vol = 0.2, slideTo = 0 } = {}) {
+    const c = audio(); if (!c) return;
+    const t = c.currentTime + at;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(master);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  // short burst of filtered noise, for breaking porcelain
+  function noise(dur, vol) {
+    const c = audio(); if (!c) return;
+    const buf = c.createBuffer(1, Math.floor(c.sampleRate * dur), c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const src = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain();
+    hp.type = 'highpass'; hp.frequency.value = 1800;
+    g.gain.value = vol;
+    src.buffer = buf;
+    src.connect(hp); hp.connect(g); g.connect(master);
+    src.start();
+  }
+  // bell = fundamental + inharmonic overtone
+  function bell(freq, at = 0, vol = 0.18, dur = 0.9) {
+    note(freq, at, dur, { vol });
+    note(freq * 2.76, at, dur * 0.5, { vol: vol * 0.25 });
+    note(freq * 5.4, at, dur * 0.25, { vol: vol * 0.08 });
+  }
+  const N = { C5: 523.25, D5: 587.33, E5: 659.25, G5: 783.99, A5: 880, C6: 1046.5, D6: 1174.66, E6: 1318.51, G6: 1567.98 };
+  const PENTA = [N.C6, N.D6, N.E6, N.G6];
+
+  const sounds = {
+    click() { note(PENTA[Math.floor(Math.random() * PENTA.length)], 0, 0.08, { type: 'triangle', vol: 0.07 }); },
+    buy() { bell(N.E6, 0, 0.12, 0.5); },
+    join() { [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => bell(f, i * 0.09, 0.14, 0.7)); },
+    upgrade() { [N.G5, N.C6, N.E6, N.G6].forEach((f, i) => note(f, i * 0.05, 0.25, { type: 'triangle', vol: 0.1 })); },
+    pet() { note(500, 0, 0.18, { type: 'sine', vol: 0.2, slideTo: 1000 }); bell(N.G6, 0.15, 0.12, 0.6); },
+    milestone() { bell(N.C6, 0, 0.16); bell(N.G6, 0.15, 0.14); },
+    vase() { [N.E6, N.G6, N.C6 * 2].forEach((f, i) => bell(f, i * 0.07, 0.13, 0.6)); },
+    crash() {
+      noise(0.35, 0.3);
+      [2400, 3100, 3700, 2900].forEach((f, i) => note(f, 0.02 + i * 0.05, 0.25, { type: 'triangle', vol: 0.05 }));
+    },
+    // the opening of Jingle Bells (traditional, public domain)
+    final() {
+      const E = N.E5, G = N.G5, C = N.C5, D = N.D5, q = 0.22;
+      const tune = [[E,1],[E,1],[E,2],[E,1],[E,1],[E,2],[E,1],[G,1],[C,1.5],[D,0.5],[E,4]];
+      let t = 0;
+      for (const [f, len] of tune) { bell(f, t, 0.2, Math.max(0.4, len * q * 1.5)); t += len * q; }
+    },
+  };
+  const vibes = {
+    click: 8, buy: 20, join: [30, 40, 30], upgrade: [20, 40, 20],
+    pet: [30, 50, 30, 50, 60], milestone: 40, vase: [30, 40, 30, 40, 80], crash: [120], final: [80, 60, 80, 60, 200],
+  };
+
+  function play(name) {
+    try { sounds[name](); } catch (e) {}
+    if (canVibe) { try { navigator.vibrate(vibes[name]); } catch (e) {} }
+  }
+  // browsers only allow audio after a user gesture: unlock it on the first touch
+  window.addEventListener('pointerdown', () => audio(), { once: true });
+  return { play };
+})();
+
 // ---------- Actions ----------
 function gain(n) { S.presents += n; S.total += n; }
 
@@ -665,6 +775,7 @@ function buyItem(it) {
   S.presents -= c;
   S.owned[it.id]++;
   if (S.owned[it.id] === 1) toast(`${it.emoji || it.icon} ${it.name} liitus meeskonnaga!`);
+  FX.play(S.owned[it.id] === 1 ? 'join' : 'buy');
   save(); render();
 }
 function buyUpgrade(u) {
@@ -672,6 +783,7 @@ function buyUpgrade(u) {
   S.presents -= u.cost;
   S.upgrades.push(u.id);
   toast(`${u.icon} ${u.name} ostetud!`);
+  FX.play('upgrade');
   save(); render();
 }
 
@@ -680,6 +792,7 @@ function onPresent(x, y) {
   const v = clickValue();
   gain(v);
   S.clicks++;
+  FX.play('click');
   present.classList.add('pop');
   setTimeout(() => present.classList.remove('pop'), 70);
   floater('+' + fmtRate(v), x, y);
@@ -736,19 +849,21 @@ const MILESTONES = [
   [1000,    'Juba 1000 kingitust! Jõuluvana on muljet avaldatud. 🎅'],
   [10000,   'Lumi liputab saba – 10 000 kingitust! 🐩'],
   [100000,  '100 000! Luna tegi suured silmad. 🐱'],
-  [750000,  'Pook on sinu üle väga uhke! ❤️'],
-  [1500000, 'Poolel teel salajase sõnumini! 💌'],
+  [400000,  'Pook on sinu üle väga uhke! ❤️'],
+  [800000,  'Poolel teel salajase sõnumini! 💌'],
 ];
 function checkMilestones() {
   for (const [n, text] of MILESTONES) {
     if (S.total >= n && !S.milestones.includes(n)) {
       S.milestones.push(n);
       toast(text);
+      FX.play('milestone');
     }
   }
   if (!S.finished && S.presents >= CONFIG.finalCost && !S.milestones.includes('final')) {
     S.milestones.push('final');
     toast('💌 Salajane sõnum on nüüd käeulatuses! Keri alla!');
+    FX.play('milestone');
   }
 }
 
@@ -807,10 +922,84 @@ lumi.addEventListener('pointerdown', e => {
   const { ppsSeconds, minClicks } = CONFIG.lumiEvent;
   const bonus = Math.max(totalPps() * ppsSeconds, clickValue() * minClicks);
   gain(bonus);
+  FX.play('pet');
   floater('+' + fmt(bonus) + ' ' + pet.emoji, e.clientX, e.clientY);
   burst(e.clientX, e.clientY); burst(e.clientX, e.clientY);
   toast(pet.lines[Math.floor(Math.random() * pet.lines.length)](fmt(bonus)));
   hideLumi();
+  save(); render();
+});
+
+// ---------- REPO vase event ----------
+const vase = $('vase');
+let vaseTimer = null, vaseAnim = null;
+const VASE_LINES = [
+  b => `Vaas jõudis tervelt kohale! +${b} 🏺`,
+  b => `Kvoot läheneb! Vaas oli väärt ${b} kingitust 🏺`,
+  b => `Ettevaatlikult kärru… +${b} 🏺`,
+];
+const CRASH_LINES = [
+  'Krõks! Vaas kukkus katki. 😬',
+  'Oi… see vaas oli väärt rohkem kui terve meeskond. 💥',
+  'Vaas läks puruks. Taxman ei ole rõõmus. 💥',
+];
+function scheduleVase() {
+  const { minDelay, maxDelay } = CONFIG.vaseEvent;
+  clearTimeout(vaseTimer);
+  vaseTimer = setTimeout(runVase, (minDelay + Math.random() * (maxDelay - minDelay)) * 1000);
+}
+function runVase() {
+  if (S.finished || document.hidden) { scheduleVase(); return; }
+  const W = window.innerWidth, H = window.innerHeight;
+  const x = 20 + Math.random() * Math.max(0, W - 104);
+  const floor = H - 150;
+  const duration = CONFIG.vaseEvent.fallSeconds * 1000;
+  vase.style.left = x + 'px';
+  vase.style.display = 'block';
+  const start = performance.now();
+  cancelAnimationFrame(vaseAnim);
+  const step = now => {
+    const t = (now - start) / duration;
+    if (t >= 1) { crashVase(x, floor); return; }
+    // speeds up slightly while falling and sways side to side
+    const y = -140 + (floor + 140) * (t * 0.6 + t * t * 0.4);
+    vase.style.top = y + 'px';
+    vase.style.transform = `rotate(${Math.sin(now / 260) * 12}deg)`;
+    vaseAnim = requestAnimationFrame(step);
+  };
+  vaseAnim = requestAnimationFrame(step);
+}
+function hideVase() {
+  cancelAnimationFrame(vaseAnim);
+  vase.style.display = 'none';
+  scheduleVase();
+}
+function crashVase(x, y) {
+  hideVase();
+  FX.play('crash');
+  for (let i = 0; i < 6; i++) {
+    const p = document.createElement('div');
+    p.className = 'shard';
+    p.textContent = i % 2 ? '💥' : '🔷';
+    p.style.left = (x + 20) + 'px'; p.style.top = (y + 100) + 'px';
+    const a = Math.PI + Math.random() * Math.PI, r = 40 + Math.random() * 70;
+    p.style.setProperty('--dx', Math.cos(a) * r + 'px');
+    p.style.setProperty('--dy', Math.sin(a) * r + 'px');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+  }
+  toast(CRASH_LINES[Math.floor(Math.random() * CRASH_LINES.length)]);
+}
+vase.addEventListener('pointerdown', e => {
+  e.preventDefault();
+  const { ppsSeconds, minClicks } = CONFIG.vaseEvent;
+  const bonus = Math.max(totalPps() * ppsSeconds, clickValue() * minClicks);
+  gain(bonus);
+  FX.play('vase');
+  floater('+' + fmt(bonus) + ' 🏺', e.clientX, e.clientY);
+  burst(e.clientX, e.clientY); burst(e.clientX, e.clientY);
+  toast(VASE_LINES[Math.floor(Math.random() * VASE_LINES.length)](fmt(bonus)));
+  hideVase();
   save(); render();
 });
 
@@ -867,6 +1056,7 @@ $('final').addEventListener('click', () => {
   S.finished = true;
   save(); render();
   confetti();
+  FX.play('final');
   openMessage(true);
 });
 $('closeMsg').addEventListener('click', () => $('msgModal').classList.remove('open'));
@@ -954,6 +1144,7 @@ buildItems();
 render();
 if (!S.seenIntro) $('introModal').classList.add('open');
 scheduleLumi();
+scheduleVase();
 </script>
 </body>
 </html>
